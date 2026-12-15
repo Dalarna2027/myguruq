@@ -184,7 +184,7 @@ footer{background:var(--deep);color:var(--soft);text-align:center;padding:22px 2
 {
 const $=id=>document.getElementById(id);
 const FREE=15;
-const PACKS=[[10,'19 kr'],[30,'49 kr'],[100,'129 kr']];
+const PACKS=[[50,{sv:'20 kr',en:'€1.99',es:'1,99 €'}],[100,{sv:'35 kr',en:'€3.49',es:'3,49 €'}],[200,{sv:'65 kr',en:'€5.99',es:'5,99 €'}]];
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const T={
 sv:{name:'svenska',tokens:'Tokens',buy:'Token bank',save:'Spara',change:'(ändra)',age:'Din ålder',agePh:'år',qLabel:'Din fråga till GuruQ',needAge:'(Innan du kan fråga måste du ange din ålder)',qPh:'T.ex. Hur blir man modigare?',again:'Nytt svar',go:'Fråga GuruQ',
@@ -256,7 +256,7 @@ function applyLang(){
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
   $('age').placeholder=t('agePh'); $('q').placeholder=t('qPh'); $('guruImg').alt=t('alt');
   document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
-  paint(); syncAge();
+  paint(); syncAge(); renderPacks();
 }
 $('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('mgq-lang',lang)}catch(x){};applyLang();if(cur&&!busy)showCurrent()});
 $('age').addEventListener('input',syncAge); if(savedAge)$('age').value=savedAge; applyLang();
@@ -273,7 +273,7 @@ function openModal(out){
   $('mText').textContent=out?t('mOut'):t('mText');
   $('modal').hidden=false; $('packs').querySelector('button').focus();
 }
-$('packs').innerHTML=PACKS.map(([n,p],i)=>'<button type="button" data-i="'+i+'">'+n+' tokens <span>'+p+'</span></button>').join('');
+function renderPacks(){$('packs').innerHTML=PACKS.map(([n,p],i)=>'<button type="button" data-i="'+i+'">'+n+' tokens <span>'+p[lang]+'</span></button>').join('')}
 $('packs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.tokens+=PACKS[+b.dataset.i][0];save();paint();$('modal').hidden=true;$('msg').textContent=t('added')});
 $('buyBtn').addEventListener('click',()=>openModal(false));
 $('mClose').addEventListener('click',()=>$('modal').hidden=true);
