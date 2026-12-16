@@ -129,7 +129,7 @@ header img{height:clamp(30px,4vw,42px)}
 .who-age{font-size:13px;min-height:30px}
 /* vit bubbla utan ram */
 .stage .bubble,.stage .bubble[data-len]{width:var(--bw)}
-.stage .bubble{border:0;background:rgba(253,248,238,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.stage .bubble{border:0;background:rgba(253,248,238,.88);box-shadow:0 10px 30px rgba(0,0,0,.22)}
 .stage .bubble::before,.stage .bubble::after{background:rgba(253,248,238,.84)}
 .stage.side .bubble,.stage.side .bubble[data-len]{top:var(--by);bottom:auto;border-radius:34px}
 .stage.side .bubble::before{left:-24px;top:34px;bottom:auto;width:20px;height:20px}
@@ -164,8 +164,8 @@ header img{height:clamp(30px,4vw,42px)}
 @keyframes fly{from{opacity:1;transform:translate(-50%,-50%) scale(.4)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.3) rotate(180deg)}}
 .bubble.pop{animation:popIn .6s cubic-bezier(.3,1.7,.5,1)}
 @keyframes popIn{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
-.quote .w{display:inline-block;opacity:0;animation:wIn .45s ease-out forwards;animation-delay:var(--d)}
-@keyframes wIn{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.quote .w{display:inline-block;opacity:0;-webkit-backface-visibility:hidden;animation:wIn .45s ease-out forwards;animation-delay:var(--d)}
+@keyframes wIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.quote .w{opacity:1}}
 @keyframes float{50%{transform:translateY(-8px)}}
 .bubble{position:absolute;z-index:3;left:calc(50% + clamp(70px,13vw,120px));top:-6px;width:min(330px,42vw);background:var(--paper);color:#2c1150;border:4px solid #5b2d8e;border-radius:48% 52% 46% 54%/56% 50% 50% 44%;padding:30px 28px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.25);transition:opacity .3s,transform .3s;transform-origin:0 100%}
