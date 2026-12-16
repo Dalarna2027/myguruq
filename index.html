@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#1f4e9c,#0f2552);--deep:light-dark(#163a78,#0a1a3c);--ink:#fff;--soft:light-dark(#cfe0fa,#b4c8ec);--gold:#f0b445;--teal:#27b5b0;--paper:light-dark(#fffdf8,#f7f2ff);--pink:#46206f;--low:light-dark(#eaf2fe,#102a55);--lowink:light-dark(#12305f,#e6efff)}
+:root{color-scheme:light dark;--bg:light-dark(#3d2c1d,#2a1e13);--deep:light-dark(#2b1f14,#1d150d);--ink:#fff;--soft:light-dark(#efdcc0,#dcc6a6);--gold:#f0b445;--teal:#27b5b0;--paper:light-dark(#fffdf8,#f7f2ff);--pink:#46206f;--low:light-dark(#f4ead9,#33261a);--lowink:light-dark(#3d2c1d,#f4ead9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -45,7 +45,7 @@ header img{height:clamp(40px,5.6vw,56px);display:block}
 </header>
 
 <style>
-.stage{position:relative;max-width:1240px;margin:0 auto;padding:8px 20px 40px;overflow:hidden;display:grid;justify-items:center;text-align:center;
+.stage{position:relative;max-width:1240px;margin:0 auto;padding:8px 20px 0;overflow:hidden;display:grid;justify-items:center;text-align:center;
   background:radial-gradient(circle at 50% 46%,rgba(240,180,69,.28),transparent 34%)}
 .age{display:flex;align-items:center;gap:10px;background:var(--deep);border:2px solid var(--gold);border-radius:16px;padding:8px 10px 8px 16px;margin-bottom:6px}
 .age label{font-weight:700;font-size:15px}
@@ -53,11 +53,14 @@ header img{height:clamp(40px,5.6vw,56px);display:block}
 .age,.hint{position:relative;z-index:3}
 .hint{font-size:14px;color:var(--soft);margin:0 0 4px;min-height:22px}
 .age .save{background:var(--gold);color:#2c1150;min-height:40px;font-size:15px;padding:0 16px}
+.age .save.pulse{animation:savePulse 1.1s ease-in-out infinite}
+.age .save.pulse:disabled{opacity:.7}
+@keyframes savePulse{0%,100%{box-shadow:0 0 0 0 rgba(240,180,69,.9);transform:scale(1)}50%{box-shadow:0 0 0 12px rgba(240,180,69,0);transform:scale(1.08)}}
 .age[hidden],.hint[hidden],.who-age[hidden]{display:none}
 .who-age{position:relative;z-index:3;background:none;color:var(--ink);font:600 15px Nunito,sans-serif;min-height:44px;padding:0 14px;text-decoration:underline dotted;text-underline-offset:4px}
 .who-age span{color:var(--gold);margin-left:4px}
 .scene{position:relative;width:min(100%,760px);display:grid;justify-items:center}
-.aura{position:relative;display:grid;place-items:center;margin:10px 0 20px}
+.aura{position:relative;display:grid;place-items:center;margin:10px 0 0}
 .aura::before{content:"";position:absolute;width:175%;aspect-ratio:1;left:50%;top:46%;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,244,200,.85) 0%,rgba(255,215,120,.55) 20%,rgba(255,190,90,.25) 36%,rgba(140,210,255,.14) 52%,transparent 68%);animation:pulse 4s ease-in-out infinite}
 .aura::after{content:"";position:absolute;width:210%;aspect-ratio:1;left:50%;top:46%;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(rgba(255,240,190,.28) 0 5deg,transparent 5deg 22deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 18%,transparent 62%);animation:spin 50s linear infinite}
 @keyframes pulse{50%{opacity:.75;scale:.94}}
@@ -65,6 +68,85 @@ header img{height:clamp(40px,5.6vw,56px);display:block}
 .guru{position:relative;z-index:1;width:clamp(190px,34vw,290px);display:block;filter:drop-shadow(0 0 18px rgba(255,230,150,.9)) drop-shadow(0 0 50px rgba(255,200,100,.55));animation:float 6s ease-in-out infinite}
 .sp{position:absolute;z-index:2;width:var(--s,18px);aspect-ratio:1;left:var(--x);top:var(--y);background:#fff8d8;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 6px #ffd56a);animation:tw 2.6s ease-in-out infinite;animation-delay:var(--d);opacity:0}
 @keyframes tw{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1;rotate:45deg}}
+/* ansikte */
+.guru .g-open,.guru .g-big{opacity:0;transition:opacity .25s}
+.guru .g-closed,.guru .g-smile{transition:opacity .25s}
+.guru .g-brows,.guru .g-pupil{transition:transform .4s ease}
+.guru .g-lid{transform-box:fill-box;transform-origin:center}
+.aura.face-up .g-open,.aura.face-up .g-big,.aura.face-calm .g-open,.aura.face-calm .g-big{opacity:1}
+.aura.face-up .g-closed,.aura.face-up .g-smile,.aura.face-calm .g-closed{opacity:0}
+.aura.face-calm .g-big{opacity:0}.aura.face-calm .g-smile{opacity:1}
+.aura.face-up .g-pupil{transform:translateY(-4.5px)}
+.aura.face-up .g-brows{transform:translateY(-7px)}
+.aura.face-calm .g-lid{animation:blink 2.6s ease-in-out infinite}
+@keyframes blink{0%,40%,56%,100%{transform:scaleY(1)}46%,50%{transform:scaleY(.08)}}
+@media (prefers-reduced-motion:reduce){.aura.face-calm .g-lid{animation:none!important}}
+/* kropp och händer */
+.guru{width:clamp(240px,40vw,350px)}
+.guru .g-head{transform-origin:300px 520px;transition:transform .5s ease}
+.aura.listen .g-head{animation:nodd 1.6s ease-in-out infinite}
+@keyframes nodd{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(-5deg) translateY(5px)}}
+.aura.face-down .g-open{opacity:1}.aura.face-down .g-closed{opacity:0}
+.aura.face-down .g-pupil{transform:translate(-2px,4px)}
+.guru .g-talk{opacity:0;transform-box:fill-box;transform-origin:center}
+.aura.talking .g-talk{opacity:1;animation:talk .17s ease-in-out infinite alternate}
+.aura.talking .g-smile,.aura.talking .g-big{opacity:0}
+@keyframes talk{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+
+/* ===== fotoläge ===== */
+.stage{height:clamp(600px,80vh,840px);max-width:none;padding:8px 20px 0;overflow:hidden;background:none;align-content:start}
+.stage>form,.stage>.hint,.stage>.who-age{position:relative;z-index:5}
+.stage .hint,.stage .who-age{text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#3a2a12}
+.bg .backdrop{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(26px) brightness(.9) saturate(1.1)}
+.bg .zoom{position:absolute;-webkit-mask-image:radial-gradient(ellipse 48% 60% at 50% 55%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 48% 60% at 50% 55%,#000 45%,transparent 100%);transform-origin:var(--hx,50%) var(--hy,30%);transition:transform 1.4s cubic-bezier(.3,.8,.3,1),filter 1s}
+.bg .zoom .kb{position:absolute;inset:0;animation:kb 26s ease-in-out infinite alternate;transform-origin:var(--hx,50%) var(--hy,30%)}
+.bg .zoom .kb>img{width:100%;height:100%;object-fit:cover;display:block}
+.bg .zoom .kb>img.face{position:absolute;left:43.2277%;top:24.7131%;width:18.7320%;height:16.7696%;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
+.bg .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,31,20,.55) 0%,rgba(43,31,20,0) 22%,rgba(43,31,20,0) 70%,rgba(61,44,29,.92) 100%),radial-gradient(circle at 80% 10%,rgba(255,210,130,.35),transparent 45%);animation:sun 6s ease-in-out infinite alternate}
+@keyframes sun{to{filter:brightness(1.15)}}
+.bg .flash{position:absolute;inset:0;background:radial-gradient(circle at var(--ax) var(--ay),rgba(255,240,200,.9),rgba(255,220,150,.3) 30%,transparent 60%);opacity:0;pointer-events:none}
+.bg .dust{position:absolute;inset:0;pointer-events:none}
+.mote{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,236,190,.85);box-shadow:0 0 8px rgba(255,220,150,.9);left:var(--x);top:var(--y);animation:mote var(--t) linear forwards}
+@keyframes mote{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-120px)}}
+.stage .scene{position:absolute;inset:0;width:auto;display:block;z-index:3}
+.stage .aura{position:absolute;left:calc(var(--ax) - 170px);top:calc(var(--ay) - 190px);width:340px;height:360px;margin:0;mix-blend-mode:screen}
+.stage .aura::before{opacity:.22}
+.stage .aura::after{opacity:.28}
+.stage .bubble,.stage .bubble[data-len]{left:var(--bx);top:auto;bottom:var(--bb)}
+/* mindre kontroller över gurun */
+header{padding:10px 16px;gap:8px}
+header img{height:clamp(30px,4vw,42px)}
+.pill{padding:5px 11px;font-size:12px}
+.buy{min-height:30px;font-size:12.5px;padding:0 14px}
+.lang{padding:2px}.lang button{min-height:26px;padding:0 9px;font-size:12px}
+.age{padding:4px 5px 4px 12px;gap:8px;border-radius:12px;border-width:1.5px}
+.age label{font-size:13px}
+.age input{width:60px;font-size:14px;padding:5px;border-radius:8px}
+.age .save{min-height:30px;font-size:13px;padding:0 12px}
+.stage .hint{font-size:12.5px;margin-top:4px}
+.who-age{font-size:13px;min-height:30px}
+/* vit bubbla utan ram */
+.stage .bubble,.stage .bubble[data-len]{width:var(--bw)}
+.stage .bubble{border:0;background:rgba(253,248,238,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.stage .bubble::before,.stage .bubble::after{background:rgba(253,248,238,.84)}
+.stage.side .bubble,.stage.side .bubble[data-len]{top:var(--by);bottom:auto;border-radius:34px}
+.stage.side .bubble::before{left:-24px;top:34px;bottom:auto;width:20px;height:20px}
+.stage.side .bubble::after{left:-42px;top:58px;bottom:auto;width:11px;height:11px}
+.stage .bubble::before,.stage .bubble::after{border:0;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+/* lägen */
+.stage:has(.aura.listen) .zoom{transform:scale(1.1)}
+.stage:has(.aura.thinking) .zoom{transform:scale(1.06);filter:brightness(1.12) saturate(1.2)}
+.stage:has(.aura.thinking) .aura::before{opacity:.45}
+.stage:has(.aura.thinking) .aura::after{opacity:.45}
+.stage:has(.aura.answer) .flash{animation:flash 1.1s ease-out}
+@keyframes flash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+.stage:has(.aura.talking) .aura::before{animation:pulse .5s ease-in-out infinite;opacity:.38}
+.stage.intro .zoom{transform:translateY(6%) scale(1.18);transition:none}
+@media(max-width:700px){.stage .bubble,.stage .bubble[data-len]{position:absolute;margin:0}.stage:not(.side) .bubble::before{left:4px;bottom:-26px}.stage:not(.side) .bubble::after{left:-18px;bottom:-46px}}
+@media (prefers-reduced-motion:reduce){.bg .kb,.bg .tint{animation:none}.stage .zoom{transition:none}}
+
 /* tänker */
 .aura.thinking::after{animation:spin 5s linear infinite}
 .aura.thinking::before{animation:pulse 1.1s ease-in-out infinite;filter:brightness(1.35) saturate(1.3)}
@@ -105,20 +187,21 @@ header img{height:clamp(40px,5.6vw,56px);display:block}
 @keyframes b{50%{transform:translateY(-8px);opacity:.5}}
 @media(max-width:700px){.bubble,.bubble[data-len]{position:relative;left:auto;top:auto;width:min(100%,380px);margin:4px 0 30px}.bubble::before{left:50%;bottom:-24px}.bubble::after{left:calc(50% + 14px);bottom:-42px}.scene{display:flex;flex-direction:column;align-items:center}}
 </style>
-<section class="stage">
+<section class="stage" id="stage">
+  <div class="bg" aria-hidden="false"><img class="backdrop" src="guru-foto.jpg" alt=""><div class="zoom" id="zoom"><div class="kb"><img id="guruImg" src="guru-foto.jpg" alt="GuruQ, en vis man med långt vitt hår och skägg i varmt solljus"><img class="face" id="face" src="face/l0.jpg" alt=""><img class="face" id="face2" src="face/l0.jpg" alt="" style="opacity:0"></div></div><div class="tint"></div><div class="flash"></div><div class="dust" id="dust"></div></div>
   <form class="age" id="ageForm">
     <label for="age" data-t="age">Din ålder</label>
     <input id="age" type="number" inputmode="numeric" min="5" max="120" placeholder="år">
     <button type="submit" class="save" id="saveAge" data-t="save" disabled>Spara</button>
   </form>
   <button type="button" class="who-age" id="ageShow" hidden></button>
-  <p class="hint" id="ageHint">Skriv in din ålder först, så anpassar GuruQ sina svar efter dig.</p>
+  <p class="hint" id="ageHint">Skriv in din ålder först och klicka på SPARA så anpassar GuruQ sina svar efter dig.</p>
   <div class="scene">
     <div class="bubble hide" id="bubble" aria-live="polite">
       <p class="quote" id="quote"></p>
       <span class="who" id="who"></span>
     </div>
-    <div class="aura" id="aura">
+    <div class="aura" id="aura" data-pose="rest">
       <span class="sp" style="--x:-8%;--y:20%;--d:0s;--s:22px"></span>
       <span class="sp" style="--x:102%;--y:14%;--d:.6s"></span>
       <span class="sp" style="--x:-14%;--y:62%;--d:1.2s;--s:14px"></span>
@@ -127,18 +210,20 @@ header img{height:clamp(40px,5.6vw,56px);display:block}
       <span class="sp" style="--x:84%;--y:-4%;--d:2.1s;--s:16px"></span>
       <span class="sp" style="--x:2%;--y:92%;--d:1.5s;--s:16px"></span>
       <span class="sp" style="--x:92%;--y:88%;--d:.3s;--s:13px"></span>
-    <img class="guru" id="guruImg" src="guru.svg" alt="GuruQ, en leende guru med rosa och gul turban och vitt hår och skägg">
+    
     </div>
   </div>
 </section>
 
 <style>
-.ask{max-width:720px;margin:-10px auto 0;padding:0 20px 44px}
+.ask{position:relative;z-index:4;max-width:720px;margin:-28px auto 0;padding:0 20px 44px}
 .box{background:var(--deep);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:16px}
 textarea{width:100%;min-height:84px;resize:vertical;border:0;border-radius:16px;padding:14px 16px;font:16px/1.45 Nunito,sans-serif;background:var(--paper);color:#2c1150}
 textarea:disabled{opacity:.6}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;justify-content:flex-end}
-.go{background:var(--teal);color:#08302f}
+.go{background:#9bb56f;color:#1f2a10}
+.go.pulse{animation:goPulse 1.1s ease-in-out infinite}
+@keyframes goPulse{0%,100%{box-shadow:0 0 0 0 rgba(155,181,111,.9);transform:scale(1)}50%{box-shadow:0 0 0 12px rgba(39,181,176,0);transform:scale(1.07)}}
 .again{background:transparent;color:var(--ink);border:2px solid var(--gold)}
 .msg{margin:10px 4px 0;font-size:14px;color:var(--soft);min-height:20px}
 .src{margin:14px 4px 0;font-size:14px;color:var(--soft)}
@@ -213,26 +298,26 @@ const PACKS=[[50,{sv:'20 kr',en:'€1.99',es:'1,99 €'}],[100,{sv:'35 kr',en:'�
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const T={
 sv:{name:'svenska',tokens:'Tokens',buy:'Token bank',save:'Spara',change:'(ändra)',age:'Din ålder',agePh:'år',qLabel:'Din fråga till GuruQ',needAge:'(Innan du kan fråga måste du ange din ålder)',qPh:'T.ex. Hur blir man modigare?',again:'Nytt svar',go:'Fråga GuruQ',
- free:(l,f)=>l+' av '+f+' gratis svar kvar idag',hint0:'Skriv in din ålder först, så anpassar GuruQ sina svar efter dig.',hintBad:'Ange en ålder mellan 5 och 120.',hintOk:a=>'GuruQ svarar dig som '+a+'-åring.',
+ free:(l,f)=>l+' av '+f+' gratis svar kvar idag',hint0:'Skriv in din ålder först och klicka på SPARA så anpassar GuruQ sina svar efter dig.',hintBad:'Ange en ålder mellan 5 och 120.',hintOk:a=>'GuruQ svarar dig som '+a+'-åring.',
  alt:'GuruQ, en leende guru med rosa och gul turban och vitt hår och skägg',howH:'Visdom på en rad, anpassad efter dig',
  s1h:'Ange ålder',s1p:'GuruQ väljer ord och ton som passar din ålder.',s2h:'Ställ din fråga',s2p:'Om livet, vänskap, mod eller vad du än undrar över.',s3h:'Få ett citat',s3p:'Svaret bygger på källor från webben.',s4h:'Nytt svar',s4p:'Femton svar per dygn är gratis. Därefter kostar varje svar en token.',
  foot:'GuruQ ger tänkvärda citat, inte professionell rådgivning. Vid kris: ring 112, eller Självmordslinjen 90101.',mTitle:'Fyll på med tokens',mText:'1 token = 1 svar från GuruQ.',mOut:'Dina 15 gratis svar för idag är slut. 1 token = 1 svar.',demo:'Demoläge: ingen riktig betalning sker. Tokens läggs till direkt.',close:'Stäng',
  added:'Tokens tillagda. Ställ din fråga!',noQ:'Skriv en fråga först.',noClaude:'GuruQ kan bara svara när sidan är öppen i Claude och du har godkänt att den får fråga Claude.',noWeb:'Webbsökning är inte tillgänglig här, så GuruQ svarade ur minnet.',
- notGranted:'Du behöver godkänna att sidan får fråga Claude för att få svar.',rate:'GuruQ behöver vila en stund. Försök igen om en liten stund.',err:'Något gick fel. Svaret räknades inte, försök igen.',src:'Källor GuruQ hämtade från:',think:'GuruQ funderar',crisis:'ring 112 eller Självmordslinjen 90101'},
+ notGranted:'Du behöver godkänna att sidan får fråga Claude för att få svar.',rate:'GuruQ behöver vila en stund. Försök igen om en liten stund.',err:'Något gick fel. Svaret räknades inte, försök igen.',errBubble:'Hmm, tankarna fastnade. Försök igen om en stund.',src:'Källor GuruQ hämtade från:',think:'GuruQ funderar',crisis:'ring 112 eller Självmordslinjen 90101',welcome:'Välkommen! Fråga mig vad som helst.'},
 en:{name:'English',tokens:'Tokens',buy:'Token bank',save:'Save',change:'(change)',age:'Your age',agePh:'yrs',qLabel:'Your question for GuruQ',needAge:'(Enter your age before you can ask)',qPh:'E.g. How can I become braver?',again:'New answer',go:'Ask GuruQ',
- free:(l,f)=>l+' of '+f+' free answers left today',hint0:'Enter your age first, so GuruQ can tailor his answers to you.',hintBad:'Enter an age between 5 and 120.',hintOk:a=>'GuruQ answers you as a '+a+'-year-old.',
+ free:(l,f)=>l+' of '+f+' free answers left today',hint0:'Enter your age first and click SAVE so GuruQ can tailor his answers to you.',hintBad:'Enter an age between 5 and 120.',hintOk:a=>'GuruQ answers you as a '+a+'-year-old.',
  alt:'GuruQ, a smiling guru with a pink and yellow turban, white hair and a white beard',howH:'Wisdom in one line, made for you',
  s1h:'Enter your age',s1p:'GuruQ picks words and tone that suit your age.',s2h:'Ask your question',s2p:'About life, friendship, courage or anything you wonder about.',s3h:'Get a quote',s3p:'The answer draws on sources from the web.',s4h:'New answer',s4p:'Fifteen answers a day are free. After that, each answer costs one token.',
  foot:'GuruQ offers thoughtful quotes, not professional advice. In a crisis, call your local emergency number (112 in the EU).',mTitle:'Top up tokens',mText:'1 token = 1 answer from GuruQ.',mOut:'Your 15 free answers for today are used up. 1 token = 1 answer.',demo:'Demo mode: no real payment is made. Tokens are added right away.',close:'Close',
  added:'Tokens added. Ask your question!',noQ:'Write a question first.',noClaude:'GuruQ can only answer when the page is open in Claude and you have allowed it to ask Claude.',noWeb:'Web search is not available here, so GuruQ answered from memory.',
- notGranted:'You need to allow the page to ask Claude to get answers.',rate:'GuruQ needs a short rest. Please try again in a moment.',err:'Something went wrong. The answer was not counted, please try again.',src:'Sources GuruQ drew on:',think:'GuruQ is thinking',crisis:'call your local emergency number (112 in the EU)'},
+ notGranted:'You need to allow the page to ask Claude to get answers.',rate:'GuruQ needs a short rest. Please try again in a moment.',err:'Something went wrong. The answer was not counted, please try again.',errBubble:'Hmm, my thoughts got stuck. Please try again in a moment.',src:'Sources GuruQ drew on:',think:'GuruQ is thinking',crisis:'call your local emergency number (112 in the EU)',welcome:'Welcome! Ask me anything.'},
 es:{name:'español',tokens:'Tokens',buy:'Banco de tokens',save:'Guardar',change:'(cambiar)',age:'Tu edad',agePh:'años',qLabel:'Tu pregunta para GuruQ',needAge:'(Antes de preguntar debes indicar tu edad)',qPh:'Ej.: ¿Cómo puedo ser más valiente?',again:'Nueva respuesta',go:'Preguntar a GuruQ',
- free:(l,f)=>'Te quedan '+l+' de '+f+' respuestas gratis hoy',hint0:'Escribe primero tu edad para que GuruQ adapte sus respuestas a ti.',hintBad:'Indica una edad entre 5 y 120.',hintOk:a=>'GuruQ te responde como a alguien de '+a+' años.',
+ free:(l,f)=>'Te quedan '+l+' de '+f+' respuestas gratis hoy',hint0:'Escribe primero tu edad y pulsa GUARDAR para que GuruQ adapte sus respuestas a ti.',hintBad:'Indica una edad entre 5 y 120.',hintOk:a=>'GuruQ te responde como a alguien de '+a+' años.',
  alt:'GuruQ, un gurú sonriente con turbante rosa y amarillo, pelo y barba blancos',howH:'Sabiduría en una frase, hecha para ti',
  s1h:'Indica tu edad',s1p:'GuruQ elige palabras y tono según tu edad.',s2h:'Haz tu pregunta',s2p:'Sobre la vida, la amistad, el valor o lo que te preguntes.',s3h:'Recibe una cita',s3p:'La respuesta se basa en fuentes de la web.',s4h:'Nueva respuesta',s4p:'Quince respuestas al día son gratis. Después, cada respuesta cuesta un token.',
  foot:'GuruQ ofrece citas para reflexionar, no asesoramiento profesional. En una crisis, llama a tu número de emergencias local (112 en la UE).',mTitle:'Recarga tokens',mText:'1 token = 1 respuesta de GuruQ.',mOut:'Ya usaste tus 15 respuestas gratis de hoy. 1 token = 1 respuesta.',demo:'Modo demo: no se realiza ningún pago real. Los tokens se añaden al instante.',close:'Cerrar',
  added:'Tokens añadidos. ¡Haz tu pregunta!',noQ:'Escribe una pregunta primero.',noClaude:'GuruQ solo puede responder cuando la página está abierta en Claude y has permitido que consulte a Claude.',noWeb:'La búsqueda web no está disponible aquí, así que GuruQ respondió de memoria.',
- notGranted:'Debes permitir que la página consulte a Claude para recibir respuestas.',rate:'GuruQ necesita descansar un momento. Inténtalo de nuevo enseguida.',err:'Algo salió mal. La respuesta no se contó, inténtalo de nuevo.',src:'Fuentes que usó GuruQ:',think:'GuruQ está pensando',crisis:'llama al número de emergencias local (112 en la UE) o al 024 en España'}
+ notGranted:'Debes permitir que la página consulte a Claude para recibir respuestas.',rate:'GuruQ necesita descansar un momento. Inténtalo de nuevo enseguida.',err:'Algo salió mal. La respuesta no se contó, inténtalo de nuevo.',errBubble:'Hmm, mis pensamientos se atascaron. Inténtalo de nuevo en un momento.',src:'Fuentes que usó GuruQ:',think:'GuruQ está pensando',crisis:'llama al número de emergencias local (112 en la UE) o al 024 en España',welcome:'¡Bienvenido! Pregúntame lo que quieras.'}
 };
 let lang='sv';try{const l=localStorage.getItem('mgq-lang');if(T[l])lang=l;else if(/^en/i.test(navigator.language))lang='en';else if(/^es/i.test(navigator.language))lang='es'}catch(e){}
 const t=k=>T[lang][k];
@@ -254,7 +339,7 @@ const ls=lsGet(); if(ls)state={...state,...ls}; paint();
 let savedAge=null, editing=false;
 try{const a=+localStorage.getItem('mgq-age');if(Number.isInteger(a)&&a>=5&&a<=120)savedAge=a}catch(e){}
 function inputOk(){const v=+$('age').value;return $('age').value!==''&&Number.isInteger(v)&&v>=5&&v<=120}
-function ageOk(){return !!savedAge}
+function ageOk(){return !!savedAge&&!editing}
 function syncAge(){
   const ok=ageOk(), showBox=!ok||editing;
   $('ageForm').hidden=!showBox;
@@ -264,10 +349,13 @@ function syncAge(){
   $('ageHint').textContent=$('age').value&&!inputOk()?t('hintBad'):t('hint0');
   $('ageShow').textContent='';
   if(ok){$('ageShow').textContent=t('hintOk')(savedAge);const c=document.createElement('span');c.textContent=t('change');$('ageShow').append(c)}
-  $('q').disabled=!ok;
-  $('go').disabled=!ok||busy;
-  $('again').disabled=!ok||busy||!lastQ;
-  $('needAge').hidden=ok;
+  const ready=ageOk();
+  $('q').disabled=!ready;
+  $('go').disabled=!ready||busy;
+  $('again').disabled=!ready||busy||!lastQ;
+  $('go').classList.toggle('pulse',ready&&!busy&&$('q').value.trim()!==''&&$('q').value.trim()!==lastQ);
+  $('needAge').hidden=ageOk();
+  $('saveAge').classList.toggle('pulse',showBox);
 }
 $('ageForm').addEventListener('submit',e=>{
   e.preventDefault(); if(!inputOk())return;
@@ -279,11 +367,11 @@ $('ageShow').addEventListener('click',()=>{editing=true;$('age').value=savedAge|
 function applyLang(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
-  $('age').placeholder=t('agePh'); $('q').placeholder=t('qPh'); $('guruImg').alt=t('alt');
+  $('age').placeholder=t('agePh'); $('q').placeholder=t('qPh'); $('guruImg').setAttribute('aria-label',t('alt'));
   document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
   paint(); syncAge(); renderPacks();
 }
-$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('mgq-lang',lang)}catch(x){};applyLang();if(cur&&!busy)showCurrent()});
+$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('mgq-lang',lang)}catch(x){};applyLang();if(cur&&!busy)showCurrent();else if(welcomed&&!busy&&!cur&&!asked)renderWords(t('welcome'),'')});
 $('age').addEventListener('input',syncAge); if(savedAge)$('age').value=savedAge; applyLang();
 
 function spend(){
@@ -312,9 +400,36 @@ async function api(body){
   return d;
 }
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-let qTimer=null;
+let qTimer=null, faceT=null, talkT=null, listenT=null, welcomed=false, asked=false;
+function setPose(p){$('aura').dataset.pose=p}
+function talk(ms){if(RM.matches)return;const a=$('aura');a.classList.add('talking');clearTimeout(talkT);talkT=setTimeout(()=>a.classList.remove('talking'),ms)}
+function renderWords(quote,who){
+  const b=$('bubble'),d=b.querySelector('.dots'); if(d)d.remove();
+  b.classList.remove('hide'); $('quote').style.display='';
+  const words=quote.split(/\s+/).filter(Boolean), nc=quote.length;
+  b.dataset.len=nc<70?'s':nc<130?'m':'l';
+  $('quote').textContent=''; $('who').textContent=who;
+  words.forEach((w,i)=>{const sp=document.createElement('span');sp.className='w';sp.style.setProperty('--d',(0.35+i*0.07)+'s');sp.textContent=w;$('quote').append(sp,' ')});
+  $('who').style.opacity=RM.matches?'1':'0';if(!RM.matches)setTimeout(()=>{$('who').style.transition='opacity .5s';$('who').style.opacity='1'},400+words.length*70);
+  b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+  talk(450+words.length*70+350);
+  return words.length;
+}
+function welcome(){
+  if(cur||busy||asked)return; welcomed=true; const a=$('aura');
+  a.classList.add('face-up'); setPose('rest');
+  setTimeout(()=>{ if(cur||busy||asked)return; a.classList.remove('face-up'); a.classList.add('face-calm'); setPose('wave'); renderWords(t('welcome'),'') },900);
+  setTimeout(()=>{ if(cur||busy||asked)return; if(a.dataset.pose==='wave')setPose('rest'); a.classList.remove('face-calm') },5600);
+}
+function listen(){
+  if(busy||!ageOk())return; const a=$('aura');
+  a.classList.remove('face-calm','face-up'); a.classList.add('listen','face-down'); setPose('ear');
+  clearTimeout(listenT); listenT=setTimeout(stopListen,1800);
+}
+function stopListen(){const a=$('aura'); a.classList.remove('listen','face-down'); if(!busy&&a.dataset.pose==='ear')setPose('rest')}
 function startThinking(){
-  const a=$('aura'); a.classList.remove('answer'); a.classList.add('thinking');
+  if(window.guruBlink&&!$('aura').classList.contains('thinking'))guruBlink();
+  const a=$('aura'); clearTimeout(listenT); a.classList.remove('answer','face-calm','listen','face-down','talking'); a.classList.add('thinking','face-up'); clearTimeout(faceT); setPose('chin');
   clearInterval(qTimer); if(RM.matches)return;
   const cols=['#27b5b0','#f0b445','#ffffff','#ee8fbb'];
   qTimer=setInterval(()=>{const q=document.createElement('span');q.className='qm';q.textContent=Math.random()<.75?'?':'!';
@@ -324,6 +439,7 @@ function startThinking(){
 }
 function stopThinking(burst){
   clearInterval(qTimer); const a=$('aura'); a.classList.remove('thinking');
+  a.classList.remove('face-up'); if(burst){a.classList.add('face-calm'); setPose('present'); clearTimeout(faceT); faceT=setTimeout(()=>{a.classList.remove('face-calm'); if(!busy)setPose('rest')},7000)} else setPose('rest');
   if(!burst||RM.matches)return;
   a.classList.remove('answer'); void a.offsetWidth; a.classList.add('answer');
   const r=document.createElement('div');r.className='ring';a.append(r);setTimeout(()=>r.remove(),1000);
@@ -349,15 +465,66 @@ function showAnswer(text){
   const lines=text.trim().split('\n').map(s=>s.trim()).filter(Boolean);
   let quote=(lines[0]||'').replace(/^rad\s*1:\s*/i,'').replace(/^["“”„«»']+|["“”„«»']+$/g,'');
   let who=(lines.find((l,i)=>i>0&&/^[—–-]/.test(l))||'').replace(/^rad\s*2:\s*/i,'');
-  $('quote').style.display='';
-  const nw=quote.split(/\s+/).filter(Boolean).length, nc=quote.length;
-  $('bubble').dataset.len=nc<70?'s':nc<130?'m':'l';
-  $('quote').textContent=''; $('who').textContent=who;
-  quote.split(/\s+/).filter(Boolean).forEach((w,i)=>{const sp=document.createElement('span');sp.className='w';sp.style.setProperty('--d',(0.35+i*0.07)+'s');sp.textContent=w;$('quote').append(sp,' ')});
-  $('who').style.opacity=RM.matches?'1':'0';if(!RM.matches)setTimeout(()=>{$('who').style.transition='opacity .5s';$('who').style.opacity='1'},400+quote.split(/\s+/).length*70);
+  renderWords(quote,who);
   stopThinking(true);
-  const b=$('bubble');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
   return quote;
+}
+
+/* fotoläge: placera effekter vid huvudet */
+{
+const IW=1388,IH=1133,HX=715,HY=320,PX=.52,PY=.25, st=$('stage');
+function place(){
+  const W=st.clientWidth,H=st.clientHeight;
+  let h=H*(W<500?.66:.78), w=h*IW/IH; if(w>W*1.6){w=W*1.6;h=w*IH/IW}
+  const left=(W-w)/2-(W>=500&&W<1000?Math.min(W*.14,110):0), top=H-h, sc=h/IH, z=$('zoom');
+  z.style.left=left+'px'; z.style.top=top+'px'; z.style.width=w+'px'; z.style.height=h+'px';
+  const hx=left+HX*sc, hy=top+HY*sc;
+  st.style.setProperty('--hx',(hx-left).toFixed(0)+'px'); st.style.setProperty('--hy',(hy-top).toFixed(0)+'px');
+  st.style.setProperty('--ax',hx.toFixed(0)+'px'); st.style.setProperty('--ay',hy.toFixed(0)+'px');
+  const ref=$('ageHint').hidden?$('ageShow'):$('ageHint'), lim=ref.getBoundingClientRect().bottom-st.getBoundingClientRect().top;
+  const hairR=hx+235*sc, space=W-hairR-28;
+  if(space>=170){
+    const bw=Math.min(380,space);
+    st.classList.add('side'); st.style.setProperty('--bw',bw+'px');
+    st.style.setProperty('--bx',(hairR+18).toFixed(0)+'px');
+    st.style.setProperty('--by',Math.max(lim+8,hy-290*sc).toFixed(0)+'px');
+  }else{
+    const bw=Math.min(250,W-24);
+    st.classList.remove('side'); st.style.setProperty('--bw',bw+'px');
+    st.style.setProperty('--bx',Math.max(12,W-bw-12).toFixed(0)+'px');
+    const bh=$('bubble').offsetHeight||90;
+    st.style.setProperty('--bb',Math.min(H-(hy-200*sc)+36,H-lim-bh-10).toFixed(0)+'px');
+  }
+}
+place(); const ro=new ResizeObserver(place); ro.observe(st); ro.observe($('bubble')); ro.observe($('ageForm'));
+if(!RM.matches){
+  st.classList.add('intro'); requestAnimationFrame(()=>requestAnimationFrame(()=>{st.classList.remove('intro')}));
+  setInterval(()=>{const d=$('dust'); if(d.childElementCount>40)return; const m=document.createElement('span'); m.className='mote';
+    const think=$('aura').classList.contains('thinking');
+    m.style.setProperty('--s',(2+Math.random()*4)+'px'); m.style.setProperty('--x',(Math.random()*100)+'%'); m.style.setProperty('--y',(30+Math.random()*70)+'%');
+    m.style.setProperty('--dx',(Math.random()*60-30)+'px'); m.style.setProperty('--t',(think?3:6+Math.random()*5)+'s');
+    d.append(m); setTimeout(()=>m.remove(),12000)},250);
+}
+}
+
+/* ansiktet: tittar på betraktaren, ler, blinkar (mjuka övertoningar) */
+{
+const R=(p,n,a=0)=>Array.from({length:n},(_,i)=>'face/'+p+(i+a)+'.jpg');
+const L=R('l',11), B=R('b',3,1), S=R('s',8,1);
+[...L,...B,...S].forEach(src=>{const i=new Image();i.src=src});
+let front=$('face'), back=$('face2'), seqT=null;
+function show(src,ms){
+  back.src=src; back.style.transition='none'; back.style.opacity='0'; back.style.zIndex='2'; front.style.zIndex='1';
+  void back.offsetWidth; back.style.transition='opacity '+ms+'ms linear'; back.style.opacity='1';
+  const f=front; setTimeout(()=>{f.style.opacity='0'},ms); [front,back]=[back,front];
+}
+function play(list,ms){clearTimeout(seqT); if(RM.matches){show(list[list.length-1],0);return}
+  let i=0; const step=()=>{show(list[i++],ms); if(i<list.length)seqT=setTimeout(step,ms)}; step();}
+window.guruLook=()=>play(L,110);
+window.guruBlink=()=>{clearTimeout(seqT); if(RM.matches){show(S[7],0);return}
+  const seq=[[B[0],45],[B[1],45],[B[2],70],[B[1],50],[B[0],50],[L[0],90]]; let i=0;
+  const step=()=>{const [src,ms]=seq[i++]; show(src,ms); if(i<seq.length)seqT=setTimeout(step,ms); else seqT=setTimeout(()=>play(S,130),250)}; step();};
+setTimeout(()=>{ if(!asked) guruLook() },1500);
 }
 function showSources(list){
   $('src').hidden=true; return; // källor döljs för besökare
@@ -391,7 +558,7 @@ async function ask(fresh){
   norm(); const paid=state.used>=FREE;
   if(!spend()){openModal(true);return}
   state._paid=paid;
-  const askLang=lang; tId++;
+  const askLang=lang; tId++; asked=true;
   busy=true; syncAge(); $('msg').textContent=''; $('src').hidden=true; showThinking();
   try{
     const r=await api({mode:'ask',question:q,age:savedAge,lang:askLang,prev});
@@ -401,12 +568,15 @@ async function ask(fresh){
     if(quote)prev.push(quote);
     showSources(r.sources);
   }catch(e){
-    refund(); stopThinking(false); $('bubble').classList.add('hide');
-    $('msg').textContent=e&&e.code==='rate_limited'?t('rate'):t('err');
+    refund(); stopThinking(false);
+    {const d=$('bubble').querySelector('.dots'); if(d)d.remove(); $('quote').style.display=''; $('bubble').dataset.len='s'; $('quote').textContent=t('errBubble'); $('who').textContent=e&&e.code?'('+e.code+')':''; $('who').style.opacity='1';}
+    $('msg').textContent=e&&e.code==='rate_limited'?t('rate'):t('err')+(e&&e.code?' ('+e.code+')':'');
   }finally{delete state._paid;busy=false;syncAge();save()}
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();ask(true)});
 $('again').addEventListener('click',()=>ask(false));
+$('q').addEventListener('input',()=>{listen();syncAge()});
+setTimeout(welcome,500);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(true)}});
 
 

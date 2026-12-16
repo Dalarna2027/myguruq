@@ -20,7 +20,7 @@
 
 ## Bra att veta
 - Nyckeln ligger bara på servern och syns aldrig i webbläsaren.
-- Gratiskvoten (5/dygn) och tokens sparas i besökarens webbläsare. Den som rensar sin webbläsare får nya gratissvar.
+- Gratiskvoten (15/dygn) och tokens sparas i besökarens webbläsare. Den som rensar sin webbläsare får nya gratissvar.
   För en riktig spärr behövs inloggning eller en räknare på servern.
 - "Token bank" är en demo – ingen riktig betalning. Koppla t.ex. Stripe eller Swish för riktiga köp.
 - Varje svar kostar API-anrop (Claude + webbsökning) på ditt konto.
