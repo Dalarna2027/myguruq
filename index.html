@@ -730,14 +730,26 @@ $('shMsg').addEventListener('input',()=>{msgEdited=true;rerender()});
 const closeSh=()=>{sh.hidden=true};
 $('shClose').addEventListener('click',closeSh);
 sh.addEventListener('click',e=>{if(e.target===sh)closeSh()});
+async function doShare(){
+  // Länken förbereds redan när delningsrutan öppnas, så vi väntar bara om den inte hunnit bli klar
+  // (en väntan tar bort iPhonens "klick-tillstånd" och då kommer bilden inte med).
+  if(!(JSON.stringify(payload())===linkKey&&shortLink))await ensureLink();
+  const text=shareText();
+  const file=cardBlob?new File([cardBlob],'myguruq-visdom.jpg',{type:'image/jpeg'}):null;
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return true}
+  if(navigator.share){await navigator.share({text,title:'MyGuruQ'});return true}
+  return false;
+}
 $('shNative').addEventListener('click',async()=>{
-  await ensureLink(); const text=shareText();
-  try{
-    const file=cardBlob?new File([cardBlob],'myguruq.jpg',{type:'image/jpeg'}):null;
-    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text,title:'MyGuruQ'});return}
-    if(navigator.share){await navigator.share({text,title:'MyGuruQ'});return}
-    throw new Error('no share');
-  }catch(e){if(e&&e.name==='AbortError')return;$('shNote').textContent=t('shareFail')}
+  try{if(!(await doShare()))throw new Error('no share')}
+  catch(e){if(e&&e.name==='AbortError')return;$('shNote').textContent=t('shareFail')}
+});
+$('shWa').addEventListener('click',async ev=>{
+  // På mobilen: öppna delningen med bild (välj WhatsApp där). På datorn: vanlig WhatsApp-länk med text.
+  const file=cardBlob?new File([cardBlob],'x.jpg',{type:'image/jpeg'}):null;
+  if(!(file&&navigator.canShare&&navigator.canShare({files:[file]})))return;
+  ev.preventDefault();
+  try{await doShare()}catch(e){if(!e||e.name!=='AbortError')location.href=$('shWa').href}
 });
 $('shCopy').addEventListener('click',async()=>{try{await ensureLink();await navigator.clipboard.writeText(shareText());$('shNote').textContent=t('shCopied')}catch(e){$('shNote').textContent=t('shareFail')}});
 $('shDl').addEventListener('click',()=>{if(!cardUrl)return;const a=document.createElement('a');a.href=cardUrl;a.download='myguruq-visdom.jpg';document.body.append(a);a.click();a.remove();$('shNote').textContent=t('shDlDone')});
