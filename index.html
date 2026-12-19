@@ -314,14 +314,14 @@ textarea:disabled{opacity:.6}
 </section>
 
 <style>
-.how{background:var(--low);color:var(--lowink);padding:48px 20px}
+.how{background:var(--low);color:var(--lowink);padding:28px 20px 32px}
 .how>div{max-width:1040px;margin:0 auto}
-.how h2{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 24px;font-weight:600}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
-.steps div{background:var(--paper);color:#2c1150;border-radius:22px;padding:20px}
-.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);font:600 20px Fredoka,sans-serif;margin-bottom:10px}
-.steps h3{margin:0 0 4px;font-size:20px;font-weight:600}
-.steps p{margin:0;font-size:15px}
+.how h2{font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0 0 14px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.steps div{background:var(--paper);color:#2c1150;border-radius:16px;padding:12px 14px}
+.steps b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);font:600 15px Fredoka,sans-serif;margin-bottom:6px}
+.steps h3{margin:0 0 2px;font-size:16px;font-weight:600}
+.steps p{margin:0;font-size:13.5px;line-height:1.45}
 footer{background:var(--deep);color:var(--soft);text-align:center;padding:22px 20px;font-size:14px}
 </style>
 <section class="how">
@@ -330,7 +330,7 @@ footer{background:var(--deep);color:var(--soft);text-align:center;padding:22px 2
     <div class="steps">
       <div><b>1</b><h3 data-t="s1h">Ange ålder</h3><p data-t="s1p">GuruQ väljer ord och ton som passar din ålder.</p></div>
       <div><b>2</b><h3 data-t="s2h">Ställ din fråga</h3><p data-t="s2p">Om livet, vänskap, mod eller vad du än undrar över.</p></div>
-      <div><b>3</b><h3 data-t="s3h">Få ett citat</h3><p data-t="s3p">Svaret bygger på källor från webben.</p></div>
+      <div><b>3</b><h3 data-t="s3h">Få ett citat</h3><p data-t="s3p">Gurun ger dig sitt svar, som du sen kan spara eller dela till någon som du känner kanske behöver just det svaret.</p></div>
       <div><b>4</b><h3 data-t="s4h">Nytt svar</h3><p data-t="s4p">Femton svar per dygn är gratis. Därefter kostar varje svar en token.</p></div>
     </div>
   </div>
@@ -370,21 +370,21 @@ const T={
 sv:{name:'svenska',tokens:'Tokens',buy:'Token bank',save:'Spara',change:'(ändra)',age:'Din ålder',agePh:'år',qLabel:'Din fråga till GuruQ',needAge:'(Innan du kan fråga måste du ange din ålder)',qPh:'T.ex. Hur blir man modigare?',again:'Nytt svar',go:'Fråga GuruQ',
  free:(l,f)=>l+' av '+f+' gratis svar kvar idag',hint0:'Skriv in din ålder först och klicka på SPARA så anpassar GuruQ sina svar efter dig.',hintBad:'Ange en ålder mellan 5 och 120.',hintOk:a=>'GuruQ svarar dig som '+a+'-åring.',
  alt:'GuruQ, en leende guru med rosa och gul turban och vitt hår och skägg',howH:'Visdom på en rad, anpassad efter dig',
- s1h:'Ange ålder',s1p:'GuruQ väljer ord och ton som passar din ålder.',s2h:'Ställ din fråga',s2p:'Om livet, vänskap, mod eller vad du än undrar över.',s3h:'Få ett citat',s3p:'Svaret bygger på källor från webben.',s4h:'Nytt svar',s4p:'Femton svar per dygn är gratis. Därefter kostar varje svar en token.',
+ s1h:'Ange ålder',s1p:'GuruQ väljer ord och ton som passar din ålder.',s2h:'Ställ din fråga',s2p:'Om livet, vänskap, mod eller vad du än undrar över.',s3h:'Få ett citat',s3p:'Gurun ger dig sitt svar, som du sen kan spara eller dela till någon som du känner kanske behöver just det svaret.',s4h:'Nytt svar',s4p:'Femton svar per dygn är gratis. Därefter kostar varje svar en token.',
  foot:'GuruQ ger tänkvärda citat, inte professionell rådgivning. Vid kris: ring 112, eller Självmordslinjen 90101.',mTitle:'Fyll på med tokens',mText:'1 token = 1 svar från GuruQ.',mOut:'Dina 15 gratis svar för idag är slut. 1 token = 1 svar.',demo:'Demoläge: ingen riktig betalning sker. Tokens läggs till direkt.',close:'Stäng',
  added:'Tokens tillagda. Ställ din fråga!',noQ:'Skriv en fråga först.',noClaude:'GuruQ kan bara svara när sidan är öppen i Claude och du har godkänt att den får fråga Claude.',noWeb:'Webbsökning är inte tillgänglig här, så GuruQ svarade ur minnet.',
  notGranted:'Du behöver godkänna att sidan får fråga Claude för att få svar.',rate:'GuruQ behöver vila en stund. Försök igen om en liten stund.',err:'Något gick fel. Svaret räknades inte, försök igen.',errBubble:'Hmm, tankarna fastnade. Försök igen om en stund.',src:'Källor GuruQ hämtade från:',think:'GuruQ funderar',crisis:'ring 112 eller Självmordslinjen 90101',welcome:'Välkommen! Fråga mig vad som helst.'},
 en:{name:'English',tokens:'Tokens',buy:'Token bank',save:'Save',change:'(change)',age:'Your age',agePh:'yrs',qLabel:'Your question for GuruQ',needAge:'(Enter your age before you can ask)',qPh:'E.g. How can I become braver?',again:'New answer',go:'Ask GuruQ',
  free:(l,f)=>l+' of '+f+' free answers left today',hint0:'Enter your age first and click SAVE so GuruQ can tailor his answers to you.',hintBad:'Enter an age between 5 and 120.',hintOk:a=>'GuruQ answers you as a '+a+'-year-old.',
  alt:'GuruQ, a smiling guru with a pink and yellow turban, white hair and a white beard',howH:'Wisdom in one line, made for you',
- s1h:'Enter your age',s1p:'GuruQ picks words and tone that suit your age.',s2h:'Ask your question',s2p:'About life, friendship, courage or anything you wonder about.',s3h:'Get a quote',s3p:'The answer draws on sources from the web.',s4h:'New answer',s4p:'Fifteen answers a day are free. After that, each answer costs one token.',
+ s1h:'Enter your age',s1p:'GuruQ picks words and tone that suit your age.',s2h:'Ask your question',s2p:'About life, friendship, courage or anything you wonder about.',s3h:'Get a quote',s3p:'The Guru gives you his answer, which you can save or share with someone you feel might need exactly that answer.',s4h:'New answer',s4p:'Fifteen answers a day are free. After that, each answer costs one token.',
  foot:'GuruQ offers thoughtful quotes, not professional advice. In a crisis, call your local emergency number (112 in the EU).',mTitle:'Top up tokens',mText:'1 token = 1 answer from GuruQ.',mOut:'Your 15 free answers for today are used up. 1 token = 1 answer.',demo:'Demo mode: no real payment is made. Tokens are added right away.',close:'Close',
  added:'Tokens added. Ask your question!',noQ:'Write a question first.',noClaude:'GuruQ can only answer when the page is open in Claude and you have allowed it to ask Claude.',noWeb:'Web search is not available here, so GuruQ answered from memory.',
  notGranted:'You need to allow the page to ask Claude to get answers.',rate:'GuruQ needs a short rest. Please try again in a moment.',err:'Something went wrong. The answer was not counted, please try again.',errBubble:'Hmm, my thoughts got stuck. Please try again in a moment.',src:'Sources GuruQ drew on:',think:'GuruQ is thinking',crisis:'call your local emergency number (112 in the EU)',welcome:'Welcome! Ask me anything.'},
 es:{name:'español',tokens:'Tokens',buy:'Banco de tokens',save:'Guardar',change:'(cambiar)',age:'Tu edad',agePh:'años',qLabel:'Tu pregunta para GuruQ',needAge:'(Antes de preguntar debes indicar tu edad)',qPh:'Ej.: ¿Cómo puedo ser más valiente?',again:'Nueva respuesta',go:'Preguntar a GuruQ',
  free:(l,f)=>'Te quedan '+l+' de '+f+' respuestas gratis hoy',hint0:'Escribe primero tu edad y pulsa GUARDAR para que GuruQ adapte sus respuestas a ti.',hintBad:'Indica una edad entre 5 y 120.',hintOk:a=>'GuruQ te responde como a alguien de '+a+' años.',
  alt:'GuruQ, un gurú sonriente con turbante rosa y amarillo, pelo y barba blancos',howH:'Sabiduría en una frase, hecha para ti',
- s1h:'Indica tu edad',s1p:'GuruQ elige palabras y tono según tu edad.',s2h:'Haz tu pregunta',s2p:'Sobre la vida, la amistad, el valor o lo que te preguntes.',s3h:'Recibe una cita',s3p:'La respuesta se basa en fuentes de la web.',s4h:'Nueva respuesta',s4p:'Quince respuestas al día son gratis. Después, cada respuesta cuesta un token.',
+ s1h:'Indica tu edad',s1p:'GuruQ elige palabras y tono según tu edad.',s2h:'Haz tu pregunta',s2p:'Sobre la vida, la amistad, el valor o lo que te preguntes.',s3h:'Recibe una cita',s3p:'El Gurú te da su respuesta, que luego puedes guardar o compartir con alguien que quizá necesite justo esa respuesta.',s4h:'Nueva respuesta',s4p:'Quince respuestas al día son gratis. Después, cada respuesta cuesta un token.',
  foot:'GuruQ ofrece citas para reflexionar, no asesoramiento profesional. En una crisis, llama a tu número de emergencias local (112 en la UE).',mTitle:'Recarga tokens',mText:'1 token = 1 respuesta de GuruQ.',mOut:'Ya usaste tus 15 respuestas gratis de hoy. 1 token = 1 respuesta.',demo:'Modo demo: no se realiza ningún pago real. Los tokens se añaden al instante.',close:'Cerrar',
  added:'Tokens añadidos. ¡Haz tu pregunta!',noQ:'Escribe una pregunta primero.',noClaude:'GuruQ solo puede responder cuando la página está abierta en Claude y has permitido que consulte a Claude.',noWeb:'La búsqueda web no está disponible aquí, así que GuruQ respondió de memoria.',
  notGranted:'Debes permitir que la página consulte a Claude para recibir respuestas.',rate:'GuruQ necesita descansar un momento. Inténtalo de nuevo enseguida.',err:'Algo salió mal. La respuesta no se contó, inténtalo de nuevo.',errBubble:'Hmm, mis pensamientos se atascaron. Inténtalo de nuevo en un momento.',src:'Fuentes que usó GuruQ:',think:'GuruQ está pensando',crisis:'llama al número de emergencias local (112 en la UE) o al 024 en España',welcome:'¡Bienvenido! Pregúntame lo que quieras.'}
@@ -692,12 +692,25 @@ let shData=null,msgEdited=false,cardBlob=null,cardUrl='';
 try{$('shFrom').value=localStorage.getItem('mgq-from')||''}catch(e){}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
-function link(){return SITE+'?d='+enc({q:shData.q,a:shData.a,w:shData.w,m:$('shMsg').value.trim(),f:$('shFrom').value.trim(),t:$('shTo').value.trim(),l:lang})}
+const ON_SITE=/netlify\.app$|myguruq\./.test(location.hostname);
+let shortLink='', linkKey='', linkP=null;
+const payload=()=>({q:shData.q,a:shData.a,w:shData.w,m:$('shMsg').value.trim(),f:$('shFrom').value.trim(),t:$('shTo').value.trim(),l:lang});
+function ensureLink(){
+  const key=JSON.stringify(payload());
+  if(key===linkKey&&linkP)return linkP;
+  linkKey=key; shortLink='';
+  if(!ON_SITE){shortLink=SITE;return linkP=Promise.resolve(SITE)}
+  return linkP=fetch('/api/share',{method:'POST',headers:{'content-type':'application/json'},body:key})
+    .then(r=>r.json()).then(d=>{if(linkKey===key)shortLink=d&&d.id?SITE+'?s='+d.id:SITE;return shortLink})
+    .catch(()=>{if(linkKey===key)shortLink=SITE;return shortLink});
+}
+function link(){return shortLink||SITE}
 function shareText(){const m=$('shMsg').value.trim();return (m?m+'\n\n':'')+'\u201C'+shData.a+'\u201D'+(shData.w?' '+shData.w:'')+(shData.q?'\n('+t('q')+': '+shData.q+')':'')+'\n\n'+link()}
 let rT=null;
 function rerender(){clearTimeout(rT);rT=setTimeout(async()=>{const c=await drawCard(shData,$('shTo').value.trim(),$('shFrom').value.trim());
   c.toBlob(b=>{cardBlob=b;if(cardUrl)URL.revokeObjectURL(cardUrl);cardUrl=URL.createObjectURL(b);$('shImg').src=cardUrl},'image/jpeg',.9);
-  $('shWa').href='https://wa.me/?text='+encodeURIComponent(shareText())},120)}
+  $('shWa').href='https://wa.me/?text='+encodeURIComponent(shareText());
+  ensureLink().then(()=>{$('shWa').href='https://wa.me/?text='+encodeURIComponent(shareText())})},350)}
 function labels(){
   $('shClose').textContent=t('close');$('shT').textContent=t('shTitle');$('shSub').textContent=t('shSub');
   $('shToL').textContent=t('shTo');$('shFromL').textContent=t('shFrom');$('shMsgL').textContent=t('shMsg');
@@ -718,7 +731,7 @@ const closeSh=()=>{sh.hidden=true};
 $('shClose').addEventListener('click',closeSh);
 sh.addEventListener('click',e=>{if(e.target===sh)closeSh()});
 $('shNative').addEventListener('click',async()=>{
-  const text=shareText();
+  await ensureLink(); const text=shareText();
   try{
     const file=cardBlob?new File([cardBlob],'myguruq.jpg',{type:'image/jpeg'}):null;
     if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text,title:'MyGuruQ'});return}
@@ -726,7 +739,7 @@ $('shNative').addEventListener('click',async()=>{
     throw new Error('no share');
   }catch(e){if(e&&e.name==='AbortError')return;$('shNote').textContent=t('shareFail')}
 });
-$('shCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareText());$('shNote').textContent=t('shCopied')}catch(e){$('shNote').textContent=t('shareFail')}});
+$('shCopy').addEventListener('click',async()=>{try{await ensureLink();await navigator.clipboard.writeText(shareText());$('shNote').textContent=t('shCopied')}catch(e){$('shNote').textContent=t('shareFail')}});
 $('shDl').addEventListener('click',()=>{if(!cardUrl)return;const a=document.createElement('a');a.href=cardUrl;a.download='myguruq-visdom.jpg';document.body.append(a);a.click();a.remove();$('shNote').textContent=t('shDlDone')});
 
 /* --- favoritsidan --- */
@@ -748,7 +761,7 @@ fv.addEventListener('click',e=>{if(e.target===fv){fv.hidden=true;return}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){sh.hidden=true;fv.hidden=true;const rc=document.getElementById('rcv');if(rc)rc.remove()}});
 
 /* --- mottagen visdom (?d=) --- */
-try{const d=new URLSearchParams(location.search).get('d');if(d){const o=dec(d);if(o&&o.a){
+function showReceived(o){if(!o||!o.a)return;
   if(o.l&&T[o.l]&&o.l!==lang){lang=o.l;try{localStorage.setItem('mgq-lang',lang)}catch(e){}applyLang()}
   const rc=document.createElement('div');rc.className='sheet';rc.id='rcv';
   rc.innerHTML='<div class="rcv"><div class="rtop"><h3></h3>'+(o.m?'<p class="rmsg"></p>':'')+'</div><div class="rbody">'+(o.q?'<div class="rq"></div>':'')+'<div class="ra"></div>'+(o.w?'<div class="rw"></div>':'')+'<div class="rbtns"><button type="button" class="sv2"></button><button type="button" class="go2"></button></div></div></div>';
@@ -765,7 +778,11 @@ try{const d=new URLSearchParams(location.search).get('d');if(d){const o=dec(d);i
   rc.addEventListener('click',e=>{if(e.target===rc)rc.remove()});
   document.body.append(rc);
   try{history.replaceState(null,'',location.pathname)}catch(e){}
-}}}catch(e){}
+}
+try{const sp=new URLSearchParams(location.search),d=sp.get('d'),sid=sp.get('s');
+  if(d)showReceived(dec(d));
+  else if(sid&&ON_SITE)fetch('/api/share?id='+encodeURIComponent(sid)).then(r=>r.ok?r.json():null).then(o=>{if(o)showReceived(o)}).catch(()=>{});
+}catch(e){}
 paintFav();
 }
 function showSources(list){
